@@ -1,0 +1,202 @@
+[
+  {
+    "id": "1",
+    "full_name": "John Smith",
+    "department": "Computer Science",
+    "graduation_date": "2024-05-15",
+    "status": "graduated",
+    "notes": "Excellent performance throughout the program"
+  },
+  {
+    "id": "2",
+    "full_name": "Emily Johnson",
+    "department": "Engineering",
+    "graduation_date": "2024-06-20",
+    "status": "graduated",
+    "notes": "Strong technical skills"
+  },
+  {
+    "id": "3",
+    "full_name": "Michael Brown",
+    "department": "Computer Science",
+    "graduation_date": "2025-05-10",
+    "status": "not_graduated",
+    "notes": "Currently enrolled, performing well"
+  },
+  {
+    "id": "4",
+    "full_name": "Sarah Williams",
+    "department": "Mathematics",
+    "graduation_date": "2024-04-30",
+    "status": "graduated",
+    "notes": "Top of the class"
+  },
+  {
+    "id": "5",
+    "full_name": "David Martinez",
+    "department": "Engineering",
+    "graduation_date": "2025-06-15",
+    "status": "not_graduated",
+    "notes": "Active in research projects"
+  },
+  {
+    "id": "6",
+    "full_name": "Jessica Davis",
+    "department": "Computer Science",
+    "graduation_date": "2024-05-20",
+    "status": "graduated",
+    "notes": "Completed internship successfully"
+  },
+  {
+    "id": "7",
+    "full_name": "Robert Wilson",
+    "department": "Engineering",
+    "graduation_date": "2025-07-01",
+    "status": "not_graduated",
+    "notes": "On track for graduation"
+  },
+  {
+    "id": "8",
+    "full_name": "Amanda Taylor",
+    "department": "Mathematics",
+    "graduation_date": "2024-06-10",
+    "status": "graduated",
+    "notes": "Published research paper"
+  },
+  {
+    "id": "9",
+    "full_name": "Christopher Anderson",
+    "department": "Computer Science",
+    "graduation_date": "2025-05-25",
+    "status": "not_graduated",
+    "notes": "Participating in hackathons"
+  },
+  {
+    "id": "10",
+    "full_name": "Lauren Thomas",
+    "department": "Engineering",
+    "graduation_date": "2024-07-05",
+    "status": "graduated",
+    "notes": "Outstanding thesis work"
+  },
+  {
+    "id": "11",
+    "full_name": "James Jackson",
+    "department": "Mathematics",
+    "graduation_date": "2025-06-30",
+    "status": "not_graduated",
+    "notes": "Maintaining good grades"
+  },
+  {
+    "id": "12",
+    "full_name": "Michelle White",
+    "department": "Computer Science",
+    "graduation_date": "2024-08-15",
+    "status": "graduated",
+    "notes": "Awarded scholarship"
+  },
+  {
+    "id": "13",
+    "full_name": "Ryan Harris",
+    "department": "Engineering",
+    "graduation_date": "2025-08-10",
+    "status": "not_graduated",
+    "notes": "Working on capstone project"
+  },
+  {
+    "id": "14",
+    "full_name": "Nicole Clark",
+    "department": "Mathematics",
+    "graduation_date": "2024-09-01",
+    "status": "graduated",
+    "notes": "Teaching assistant"
+  },
+  {
+    "id": "15",
+    "full_name": "Kevin Lewis",
+    "department": "Computer Science",
+    "graduation_date": "2025-09-20",
+    "status": "not_graduated",
+    "notes": "Part-time student"
+  },
+  {
+    "id": "16",
+    "full_name": "Stephanie Walker",
+    "department": "Engineering",
+    "graduation_date": "2024-10-15",
+    "status": "graduated",
+    "notes": "Industry placement completed"
+  },
+  {
+    "id": "17",
+    "full_name": "Brandon Hall",
+    "department": "Mathematics",
+    "graduation_date": "2025-10-05",
+    "status": "not_graduated",
+    "notes": "Honors student"
+  },
+  {
+    "id": "18",
+    "full_name": "Rachel Allen",
+    "department": "Computer Science",
+    "graduation_date": "2024-11-12",
+    "status": "graduated",
+    "notes": "Started graduate program"
+  },
+  {
+    "id": "19",
+    "full_name": "Eric Young",
+    "department": "Engineering",
+    "graduation_date": "2025-11-25",
+    "status": "not_graduated",
+    "notes": "Study abroad program"
+  },
+  {
+    "id": "20",
+    "full_name": "Ashley King",
+    "department": "Mathematics",
+    "graduation_date": "2024-12-20",
+    "status": "graduated",
+    "notes": "Summa cum laude"
+  },
+  {
+    "id": "21",
+    "full_name": "Daniel Wright",
+    "department": "Computer Science",
+    "graduation_date": "2026-01-15",
+    "status": "not_graduated",
+    "notes": "Extended program"
+  },
+  {
+    "id": "22",
+    "full_name": "Brittany Lopez",
+    "department": "Engineering",
+    "graduation_date": "2024-12-10",
+    "status": "graduated",
+    "notes": "Valedictorian"
+  },
+  {
+    "id": "23",
+    "full_name": "Tyler Hill",
+    "department": "Mathematics",
+    "graduation_date": "2026-02-01",
+    "status": "not_graduated",
+    "notes": "Transfer student"
+  },
+  {
+    "id": "24",
+    "full_name": "Megan Scott",
+    "department": "Computer Science",
+    "graduation_date": "2025-01-30",
+    "status": "graduated",
+    "notes": "Multiple certifications"
+  },
+  {
+    "id": "25",
+    "full_name": "Jordan Green",
+    "department": "Engineering",
+    "graduation_date": "2026-03-15",
+    "status": "not_graduated",
+    "notes": "Co-op program"
+  }
+]

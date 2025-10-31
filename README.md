@@ -1,4 +1,4 @@
-# CodeGarage React Test
+# React Test
 
 A minimal Next.js application for coding test purposes.
 

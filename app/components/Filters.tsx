@@ -1,19 +1,59 @@
 'use client';
 
-export default function Filters() {
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { SearchParams } from "../api/users/route";
+
+export default function Filters(
+  // {
+  //   searchParams,
+  // }: {
+  //   searchParams: Pick<SearchParams, "search" | "department" | "status">;
+  // }
+) {
+  const router = useRouter();
+  const searchParams = useSearchParams()
+  const isMobile = useMediaQuery("(max-width: 768px)")
+  const [filterParams, setFilterParams] = useState<Pick<SearchParams, "search" | "department" | "status">>({
+    search: searchParams.get("search") ?? "",
+    department: searchParams.get("department") ?? "",
+    status: searchParams.get("status") ?? "",
+  });
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const onFilterChange = (param: keyof typeof filterParams, value: string) => {
+    setFilterParams({
+      ...filterParams,
+      [param]: value,
+    });
+  }
+
+  const onSubmit = (data: Pick<SearchParams, "search" | "department" | "status">) => {
+    setLoading(true);
+
+    const params = new URLSearchParams();
+    if (data.search) params.append("search", data.search);
+    if (data.department) params.append("department", data.department);
+    if (data.status) params.append("status", data.status);
+
+    router.replace(`/?${params.toString()}`);
+    setLoading(false);
+  };
+
   return (
     <div
       style={{
         backgroundColor: '#fff',
-        padding: '20px',
+        padding: isMobile ? '16px' : '20px',
         borderRadius: '8px',
         marginBottom: '24px',
         boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)',
       }}
     >
-      <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-end' }}>
+      <div style={{ display: 'flex', gap: isMobile ? '8px' : '16px', alignItems: 'flex-end', flexDirection: isMobile ? 'column' : 'row' }}>
         {/* Search by Name */}
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, minWidth: isMobile ? '100%' : '200px' }}>
           <label
             htmlFor="search"
             style={{
@@ -37,11 +77,13 @@ export default function Filters() {
               borderRadius: '6px',
               fontSize: '14px',
             }}
+            value={filterParams.search}
+            onChange={(event) => onFilterChange("search", event.target.value)}
           />
         </div>
 
         {/* Filter by Department */}
-        <div style={{ width: '200px' }}>
+        <div style={{ width: isMobile ? '100%' : '200px', minWidth: isMobile ? '100%' : '180px' }}>
           <label
             htmlFor="department"
             style={{
@@ -64,6 +106,8 @@ export default function Filters() {
               fontSize: '14px',
               backgroundColor: '#fff',
             }}
+            value={filterParams.department}
+            onChange={(event) => onFilterChange("department", event.target.value)}
           >
             <option value="">All Departments</option>
             <option value="Computer Science">Computer Science</option>
@@ -73,7 +117,7 @@ export default function Filters() {
         </div>
 
         {/* Filter by Status */}
-        <div style={{ width: '200px' }}>
+        <div style={{ width: isMobile ? '100%' : '200px', minWidth: isMobile ? '100%' : '180px' }}>
           <label
             htmlFor="status"
             style={{
@@ -96,12 +140,35 @@ export default function Filters() {
               fontSize: '14px',
               backgroundColor: '#fff',
             }}
+            value={filterParams.status}
+            onChange={(event) => onFilterChange("status", event.target.value)}
           >
             <option value="">All Status</option>
             <option value="graduated">Graduated</option>
             <option value="not_graduated">Not Graduated</option>
           </select>
         </div>
+
+        <button
+          style={{
+            padding: '10px 24px',
+            backgroundColor: '#6d3616ff',
+            color: '#fff',
+            border: 'none',
+            borderRadius: '6px',
+            fontSize: '14px',
+            fontWeight: 500,
+            cursor: 'pointer',
+            height: '42px',
+            opacity: loading ? "0.9" : "1",
+            flex: isMobile ? "1 0 48%" : "0 0 auto",
+            width: isMobile ? "100%" : "auto",
+          }}
+          disabled={loading}
+          onClick={() => onSubmit({})}
+        >
+          {loading ? "...Clearing" : "Clear"}
+        </button>
 
         {/* Filter Button */}
         <button
@@ -115,9 +182,14 @@ export default function Filters() {
             fontWeight: 500,
             cursor: 'pointer',
             height: '42px',
+            opacity: loading ? "0.9" : "1",
+            flex: isMobile ? "1 0 48%" : "0 0 auto",
+            width: isMobile ? "100%" : "auto",
           }}
+          disabled={loading}
+          onClick={() => onSubmit(filterParams)}
         >
-          Filter
+          {loading ? "...Filtering" : "Filter"}
         </button>
       </div>
     </div>

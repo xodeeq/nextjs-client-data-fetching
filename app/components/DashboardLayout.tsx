@@ -1,10 +1,14 @@
 'use client';
 
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+
 interface DashboardLayoutProps {
   children: React.ReactNode;
 }
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
+  const isMobile = useMediaQuery("(max-width: 768px)")
+
   return (
     <div style={{ display: 'flex', minHeight: '100vh' }}>
       {/* Sidebar */}
@@ -15,6 +19,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           color: '#fff',
           padding: '24px',
           minHeight: '100vh',
+          display: isMobile ? 'none' : 'block'
         }}
       >
         <h2 style={{ fontSize: '20px', fontWeight: 600, marginBottom: '32px' }}>

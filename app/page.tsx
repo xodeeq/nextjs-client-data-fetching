@@ -1,14 +1,11 @@
-"use client"
 
-import { SearchParams } from './api/users/route';
+import { Suspense } from 'react';
 import DashboardLayout from './components/DashboardLayout';
 import Filters from './components/Filters';
 import UsersTable from './components/UsersTable';
 
 
-export default function Home({
-  searchParams,
-}: { searchParams: SearchParams }) {
+export default function Home() {
 
   return (
     <DashboardLayout>
@@ -16,8 +13,11 @@ export default function Home({
         <h1 style={{ marginBottom: '24px', fontSize: '28px', fontWeight: 600 }}>
           Users
         </h1>
-        <Filters />
-        <UsersTable />
+
+        <Suspense fallback={"...Loading"}>
+          <Filters />
+          <UsersTable />
+        </Suspense>
       </div>
     </DashboardLayout>
   );
